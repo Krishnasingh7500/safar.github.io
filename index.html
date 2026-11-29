@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <script>document.documentElement.classList.add("js")</script>
 <script>
   tailwind.config = { theme: { extend: {
@@ -99,9 +100,9 @@
     <h2 class="font-display font-bold text-3xl md:text-4xl">Four steps from "maybe" to on the bus</h2>
     <ol class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       <li class="reveal tcard rounded-2xl bg-paper p-5"><div class="flex items-center justify-between"><span class="font-display font-bold text-brand text-3xl">1</span><span class="text-3xl" aria-hidden="true">🗺️</span></div><h3 class="font-bold mt-2">Pick a batch</h3><p class="text-sm text-slate-600 mt-1">Choose a destination, a fixed weekend and your age bracket.</p></li>
-      <li class="reveal tcard rounded-2xl bg-paper p-5"><div class="flex items-center justify-between"><span class="font-display font-bold text-brand text-3xl">2</span><span class="text-3xl" aria-hidden="true">🪪</span></div><h3 class="font-bold mt-2">Verify &amp; pay ₹99</h3><p class="text-sm text-slate-600 mt-1">Upload a Masked Aadhaar or College/Work ID and a live selfie, then pay ₹99 by UPI.</p></li>
+      <li class="reveal tcard rounded-2xl bg-paper p-5"><div class="flex items-center justify-between"><span class="font-display font-bold text-brand text-3xl">2</span><span class="text-3xl" aria-hidden="true">🪪</span></div><h3 class="font-bold mt-2">Verify &amp; pay ₹999 advance</h3><p class="text-sm text-slate-600 mt-1">Verify your ID, then reserve with ₹999. It is part of your trip price, not an extra fee.</p></li>
       <li class="reveal tcard rounded-2xl bg-paper p-5"><div class="flex items-center justify-between"><span class="font-display font-bold text-brand text-3xl">3</span><span class="text-3xl" aria-hidden="true">💬</span></div><h3 class="font-bold mt-2">Join your WhatsApp cohort</h3><p class="text-sm text-slate-600 mt-1">After manual verification you're added to a private, age-locked group.</p></li>
-      <li class="reveal tcard rounded-2xl bg-paper p-5"><div class="flex items-center justify-between"><span class="font-display font-bold text-brand text-3xl">4</span><span class="text-3xl" aria-hidden="true">🚌</span></div><h3 class="font-bold mt-2">Confirm your seat &amp; go</h3><p class="text-sm text-slate-600 mt-1">At 14–16 people the bus seats lock and the group leaves together.</p></li>
+      <li class="reveal tcard rounded-2xl bg-paper p-5"><div class="flex items-center justify-between"><span class="font-display font-bold text-brand text-3xl">4</span><span class="text-3xl" aria-hidden="true">🚌</span></div><h3 class="font-bold mt-2">Pay the balance &amp; go</h3><p class="text-sm text-slate-600 mt-1">Pay the rest by the deadline. We then buy your bus seat from the operator and tell you once they confirm it.</p></li>
     </ol>
   </div>
 </section>
@@ -204,13 +205,11 @@
     </div>
 
     <form id="regForm" novalidate class="mt-5 space-y-5">
-      <!-- Step 1: payment -->
+      <!-- Step 1: your package -->
       <div class="rounded-2xl bg-paper p-4">
-        <p class="font-bold">1. Pay the ₹99 registration fee</p>
-        <div class="mt-2 flex flex-col sm:flex-row gap-2">
-          <a id="payBtn" href="#" target="_blank" rel="noopener" class="flex-1 text-center bg-brand hover:bg-brand-dark text-white text-sm font-bold px-4 py-3 rounded-lg">Pay ₹99 now</a>
-          <button type="button" id="copyUpi" class="bg-ink text-white text-sm font-bold px-4 py-3 rounded-lg">Copy payment link</button>
-        </div>
+        <p class="font-bold">Reserve Your Seat – ₹999 Advance</p>
+        <p class="text-sm text-slate-600">Pay ₹999 now and pay the remaining trip amount before the payment deadline.</p>
+        <div id="priceBox" class="mt-3 text-sm space-y-1.5 text-slate-600">Choose a batch to see your price.</div>
       </div>
 
       <!-- Step 2: details -->
@@ -218,6 +217,8 @@
         <legend class="font-bold mb-1">2. Your details</legend>
         <label class="block text-sm font-medium">Batch
           <select id="fTrip" name="trip" required class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"></select></label>
+        <label class="block text-sm font-medium">Passengers (including you)
+          <select id="fPax" name="pax" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
         <label class="block text-sm font-medium">Full name (as on your ID)
           <input name="name" required autocomplete="name" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"></label>
         <div class="grid grid-cols-2 gap-3">
@@ -230,9 +231,7 @@
           <input type="tel" name="phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required autocomplete="tel-national" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"></label>
         <label class="block text-sm font-medium">ID you will upload
           <select name="idType" required class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"><option value="">Select</option><option>Masked Aadhaar</option><option>College ID</option><option>Work ID</option></select></label>
-        <label class="block text-sm font-medium">Razorpay payment ID or reference
-          <input name="payRef" required placeholder="e.g. pay_XXXXXXXX" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"></label>
-        <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-3">
           <label class="block text-sm font-medium">Emergency contact name
             <input name="ecName" required class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"></label>
           <label class="block text-sm font-medium">Emergency contact number
@@ -242,18 +241,20 @@
 
       <!-- Consent -->
       <div class="space-y-2 text-sm">
+        <div class="rounded-xl bg-amber-50 text-amber-900 p-3 text-xs"><b>Cancellation &amp; refund policy</b><p id="policyText" class="mt-1">Loading…</p></div>
+        <label class="flex gap-3"><input type="checkbox" name="c3" required class="mt-1 w-5 h-5 accent-teal-700 shrink-0"><span>I have read and accept the cancellation and refund policy.</span></label>
         <label class="flex gap-3"><input type="checkbox" name="c1" required class="mt-1 w-5 h-5 accent-teal-700 shrink-0"><span>I confirm my details are true and my ID shows my real name and age.</span></label>
         <label class="flex gap-3"><input type="checkbox" name="c2" required class="mt-1 w-5 h-5 accent-teal-700 shrink-0"><span>I accept the safety rules: one age bracket per batch, and removal without refund for any harassment.</span></label>
       </div>
 
       <p id="regErr" class="hidden text-sm font-bold text-red-700 bg-red-50 rounded-xl p-3" role="alert"></p>
-      <button type="submit" class="w-full bg-sun hover:bg-orange-600 text-white font-bold py-4 rounded-full text-lg">Submit registration</button>
+      <button type="submit" class="w-full bg-sun hover:bg-orange-600 text-white font-bold py-4 rounded-full text-lg" id="payNow">Pay ₹999 advance &amp; reserve</button>
     </form>
 
     <!-- Shown after submit -->
     <div id="regDone" class="hidden mt-5 text-center">
-      <h4 class="font-display font-bold text-xl">One last step: send your ID and selfie</h4>
-      <p class="mt-2 text-sm text-slate-600">Tap below to message us your registration summary. Then attach your Masked Aadhaar / College or Work ID, a live selfie and your payment screenshot. We'll verify you and add you to your WhatsApp cohort.</p>
+      <h4 class="font-display font-bold text-xl">Advance received ✔ Ref <span id="doneRef"></span></h4>
+      <p class="mt-2 text-sm text-slate-600">Your seat is <b>not confirmed yet</b>. Next: we verify your identity, confirm the batch, you pay the balance (see My trips), and then we buy your bus seat and tell you when the operator confirms it. Send your ID and a live selfie on WhatsApp to start verification.</p>
       <a id="waSend" href="#" target="_blank" rel="noopener" class="mt-5 block bg-brand hover:bg-brand-dark text-white font-bold py-4 rounded-full text-lg">Send details on WhatsApp</a>
       <a id="formBtn" href="#" target="_blank" rel="noopener" class="mt-3 block text-sm font-bold text-brand underline">Or upload documents on the Google Form</a>
     </div>
@@ -312,12 +313,11 @@
 const CONFIG = {
   brand: "Safar",
   city: "Kolkata",                        // e.g. "Kolkata"
-  payLink: "https://razorpay.me/@krishnasingh8056",   // Razorpay payment link for the ₹99 fee
   formLink: "https://forms.gle/qb1pM5FTA5mMmaa59",
   whatsapp: "91XXXXXXXXXX",                     // digits only, with country code, e.g. 919876543210
   instagram: "https://instagram.com/yourhandle",
   formEndpoint: "",                             // optional: Formspree / Apps Script URL that receives the form as JSON
-  registrationFee: 99,
+  advanceFee: 999,           // display fallback only; the real amount lives in the database (settings) and is enforced on the server
   requireLogin: true,        // true = visitors must log in before the registration form opens
   supabaseUrl: "",           // e.g. "https://xxxx.supabase.co"  (leave both empty for demo mode)
   supabaseKey: ""            // your Supabase *anon* public key
@@ -333,15 +333,15 @@ const CONFIG = {
 const AGE_BRACKETS = ["18–22", "23–27", "28–32"];
 const TRIPS = [
   { name: "Kolkata to Mandarmani", dates: "Sat 13 – Sun 14 Dec", duration: "2D/1N", age: "18–22",
-    spots: 16, filled: 11, women: 5, men: 6, busFare: 1150,
+    spots: 16, filled: 0, women: 0, men: 0, price: null,
     img: "images/mandarmani.jpg", end: "" /* last day, YYYY-MM-DD: fill in so finished trips count as Completed */, scene: "beach", tags: ["🏖️ Beach", "🦀 Seafood", "🔥 Bonfire"],
     plan: ["Sat: early AC bus, check-in, beach time and seafood lunch", "Sat eve: bonfire, music and games with your batch", "Sun: sunrise walk, Tajpur beach, bus back by night"] },
   { name: "Kolkata to Shantiniketan", dates: "Sat 20 – Sun 21 Dec", duration: "2D/1N", age: "23–27",
-    spots: 14, filled: 8, women: 4, men: 4, busFare: 950,
+    spots: 14, filled: 0, women: 0, men: 0, price: null,
     img: "images/shantiniketan.jpg", end: "", scene: "village", tags: ["🎶 Baul music", "🎨 Art & culture", "☕ Cafés"],
     plan: ["Sat: Visva-Bharati campus and Uttarayan walk", "Sat eve: Sonajhuri haat, Baul songs, café hopping", "Sun: Kopai river, Khoai sunrise, return to Kolkata"] },
   { name: "Kolkata to Darjeeling", dates: "Fri 9 – Sun 11 Jan", duration: "3D/2N", age: "28–32",
-    spots: 16, filled: 6, women: 3, men: 3, busFare: 2400,
+    spots: 16, filled: 0, women: 0, men: 0, price: null,
     img: "images/darjeeling.jpg", end: "", scene: "hills", tags: ["🏔️ Himalayan views", "🍵 Tea estates", "🚂 Toy train"],
     plan: ["Fri: overnight AC bus from Kolkata", "Sat: Tiger Hill sunrise, Batasia Loop, tea estate and Mall Road", "Sun: toy train joy ride, then start back"] }
 ];
@@ -350,15 +350,17 @@ const TRIPS = [
    EDIT FAQ HERE
    ===================================================================== */
 const FAQS = [
-  ["What happens if a batch doesn't fill up?", "If a batch hasn't reached its minimum size 7 days before departure, we move you to the next date for the same destination and age group or refund your ₹99 in full within 3 working days. Your choice."],
-  ["When do I pay for the bus?", "Only after the group is full. Once the minimum is reached we lock the seats and share the exact bus fare (the estimate on the card) with the WhatsApp group. Pay it by UPI within 48 hours to confirm your seat."],
-  ["How are stays handled?", "We book shared stays for the group (rooms split by gender) and share the final cost in the WhatsApp group before you pay. Food and activities are pay-as-you-go unless stated on the trip."],
-  ["What is the cancellation policy?", "The ₹99 fee is refundable only if we cancel the batch or fail verification. Once the bus fare is paid, cancelling 7+ days before departure refunds the fare minus ₹200. Within 7 days, we refund only if your seat is resold."]
+  ["Is the ₹999 an extra fee?", "No. The ₹999 advance is part of your trip price and is deducted from the final amount. Example: package ₹5,999, advance ₹999, balance ₹5,000."],
+  ["When do I pay the rest?", "Your booking page shows the remaining balance and the payment deadline for your batch. Pay it online before the deadline to stay in the batch."],
+  ["Is my bus seat confirmed after I pay?", "Not immediately. We buy individual AC bus tickets from the operator once the batch is confirmed and your balance is paid. Your seat shows as confirmed only after the operator confirms it."],
+  ["What happens if a batch doesn't fill up?", "If a batch doesn't reach its minimum size, we move you to the next date for the same destination and age group, or refund what you paid. Your choice."],
+  ["What is the cancellation policy?", "The full policy is shown before you pay and you must accept it. In short, your advance is refunded if we cancel the batch or you fail verification; other cases follow that policy."]
 ];
 
 /* ================= Code below: edit only if you know what you're changing ================= */
 const $ = (s, r = document) => r.querySelector(s);
-const inr = n => "₹" + n.toLocaleString("en-IN");
+const inr = n => "₹" + Number(n).toLocaleString("en-IN");
+const fmtD = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "to be announced";
 
 // Fill brand/city placeholders everywhere
 document.querySelectorAll("[data-brand]").forEach(e => e.textContent = CONFIG.brand);
@@ -366,7 +368,6 @@ document.querySelectorAll("[data-city]").forEach(e => e.textContent = CONFIG.cit
 $("#igLink").href = CONFIG.instagram;
 $("#waLink").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Hi! I have a question about a trip.");
 $("#formBtn").href = CONFIG.formLink;
-$("#payBtn").href = CONFIG.payLink;
 
 // Age filter
 let activeAge = "All Ages";
@@ -408,12 +409,16 @@ function renderTrips() {
             <span class="bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full">${t.men} Men</span>
           </div>
         </div>
-        <dl class="mt-4 text-sm space-y-1.5 border-t border-slate-100 pt-4">
-          <div class="flex justify-between"><dt>Registration fee (joins verified group)</dt><dd class="font-bold">${inr(CONFIG.registrationFee)}</dd></div>
-          <div class="flex justify-between"><dt>Est. round-trip AC bus <span class="text-slate-500">(paid only after group is full)</span></dt><dd class="font-bold whitespace-nowrap ml-3">${inr(t.busFare)}</dd></div>
-        </dl>
-        <details class="mt-4 text-sm"><summary class="cursor-pointer font-bold text-brand">View sample plan</summary><ul class="mt-2 space-y-1.5 text-slate-600">${t.plan.map(x => `<li>• ${x}</li>`).join("")}<li class="text-xs text-slate-500">Final plan is shared in your WhatsApp group.</li></ul></details>
-        <button data-trip="${i}" class="mt-5 w-full bg-brand hover:bg-brand-dark text-white font-bold py-3.5 rounded-full">Reserve Spot (${inr(CONFIG.registrationFee)})</button>
+        <div class="mt-4 rounded-2xl bg-brand-soft p-4">
+          <p class="text-xs font-bold text-brand-dark uppercase">Starting price per person</p>
+          <p class="font-display font-bold text-2xl">${t.price ? inr(t.price) : "Price coming soon"}</p>
+          ${t.price ? `<p class="text-sm font-bold text-sun mt-1">Reserve for ${inr(t.advance || CONFIG.advanceFee)} advance · balance due by ${fmtD(t.deadline)}</p>` : ""}
+        </div>
+        <details class="mt-4 text-sm"><summary class="cursor-pointer font-bold text-brand">View Details</summary><ul class="mt-2 space-y-1.5 text-slate-600">
+          <li>📅 ${t.dates}${t.duration ? " · " + t.duration : ""}</li><li>🚌 ${t.bus || "AC bus"}, individual seats booked with the operator after your balance is paid</li>
+          <li>🧾 Price covers bus fare, local transport, stay and food</li><li>💳 ₹${t.advance || CONFIG.advanceFee} advance is part of the price and is deducted from the balance</li>
+          <li>⏰ Pay the balance by ${fmtD(t.deadline)}</li><li>👥 Age ${t.age} · minimum ${t.min || 14} travellers</li></ul></details>
+        <button data-trip="${i}" ${(!t.price || left <= 0) ? "disabled" : ""} class="mt-5 w-full bg-brand hover:bg-brand-dark disabled:bg-slate-300 text-white font-bold py-3.5 rounded-full">${!t.price ? "Pricing coming soon" : left <= 0 ? "Batch full" : "Join Trip · ₹" + (t.advance || CONFIG.advanceFee) + " advance"}</button>
       </div>
     </article>`;
   }).join("");
@@ -432,8 +437,15 @@ function openModal(trip) {
   $("#fTrip").value = trip ? TRIPS.indexOf(trip) : "";
   form.classList.remove("hidden"); $("#regDone").classList.add("hidden"); $("#regErr").classList.add("hidden");
   $("#modal").classList.remove("hidden"); document.body.style.overflow = "hidden";
-  $("#fTrip").focus();
+  $("#fPax").value = 1; updateSummary(); $("#fTrip").focus();
 }
+function updateSummary() {
+  const t = TRIPS[$("#fTrip").value], n = +$("#fPax").value || 1, a = t && (t.advance || CONFIG.advanceFee);
+  $("#priceBox").innerHTML = !t ? "Choose a batch to see your price." : !t.price ? "Pricing for this batch is not published yet." :
+    `<div class="flex justify-between"><span>Package price (${n} × ${inr(t.price)})</span><b>${inr(t.price * n)}</b></div><div class="flex justify-between text-sun font-bold"><span>Advance to pay now (${n} × ${inr(a)})</span><b>${inr(a * n)}</b></div><div class="flex justify-between"><span>Balance after advance, due by ${fmtD(t.deadline)}</span><b>${inr((t.price - a) * n)}</b></div>`;
+  $("#payNow").textContent = t && t.price ? `Pay ${inr(a * n)} advance & reserve` : "Pay advance & reserve";
+}
+$("#fTrip").addEventListener("change", updateSummary); $("#fPax").addEventListener("change", updateSummary);
 function closeModal() {
   $("#modal").classList.add("hidden"); document.body.style.overflow = "";
   if (lastFocus) lastFocus.focus();
@@ -451,7 +463,7 @@ function ageFrom(dob) {
 }
 function showErr(msg) { const el = $("#regErr"); el.textContent = msg; el.classList.remove("hidden"); el.scrollIntoView({ block: "center" }); }
 
-form.addEventListener("submit", e => {
+form.addEventListener("submit", async e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(form));
   const bad = [...form.elements].find(el => el.required && !el.checkValidity());
@@ -465,20 +477,19 @@ form.addEventListener("submit", e => {
   if (isNaN(age) || age < lo || age > hi)
     return showErr(`This batch is for ages ${trip.age}. Based on your date of birth you're ${age}. Pick a batch in your bracket.`);
 
-  const summary = [
-    `Registration: ${CONFIG.brand}`, `Batch: ${trip.name} (${trip.dates})`, `Age bracket: ${trip.age}`,
-    `Name: ${f.name}`, `DOB: ${f.dob} (age ${age})`, `Gender: ${f.gender}`, `WhatsApp: +91${f.phone}`,
-    `ID type: ${f.idType}`, `Payment ref: ${f.payRef}`, `Emergency: ${f.ecName}, +91${f.ecPhone}`
-  ].join("\n");
-
-  // Optional: also POST to your own endpoint (Formspree, Google Apps Script, etc.)
-  if (CONFIG.formEndpoint) {
-    fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) }).catch(() => {});
-  }
-  saveRegistration(f, trip);
-  $("#waSend").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(summary);
-  form.classList.add("hidden"); $("#regDone").classList.remove("hidden");
-  $("#mTitle").scrollIntoView({ block: "start" });
+  if (!useSb) return showErr("Online booking needs the server connected (Supabase + Razorpay). See setup steps.");
+  if (!trip.price) return showErr("Pricing for this batch isn't published yet.");
+  const btn = $("#payNow"), label = btn.textContent; btn.disabled = true; btn.textContent = "Please wait…";
+  try {
+    await db.saveProfile({ name: f.name, phone: f.phone, dob: f.dob, gender: f.gender, ec_name: f.ecName, ec_phone: f.ecPhone });
+    let bk = (await db.bookings()).find(x => x.batch_id === trip.id && x.status === "pending_advance");
+    if (!bk) bk = await sb("/rest/v1/rpc/create_booking", { method: "POST", body: JSON.stringify({ bid: trip.id, n: +f.pax, accepted: true }) });
+    await payBooking(bk, "advance");
+    const summary = [`Booking ${bk.reference}`, `Batch: ${trip.name} (${trip.dates})`, `Passengers: ${bk.passengers}`, `Name: ${f.name}`, `DOB: ${f.dob}`, `Gender: ${f.gender}`, `WhatsApp: +91${f.phone}`, `ID type: ${f.idType}`, `Emergency: ${f.ecName}, +91${f.ecPhone}`].join("\n");
+    $("#doneRef").textContent = bk.reference; $("#waSend").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(summary);
+    form.classList.add("hidden"); $("#regDone").classList.remove("hidden"); loadTrips();
+  } catch (err) { showErr(err.message); }
+  finally { btn.disabled = false; btn.textContent = label; }
 });
 
 // Copy payment link + toast
@@ -486,14 +497,6 @@ function toast(msg) {
   const el = $("#toast"); el.textContent = msg; el.style.opacity = 1;
   clearTimeout(toast.t); toast.t = setTimeout(() => el.style.opacity = 0, 1800);
 }
-$("#copyUpi").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(CONFIG.payLink); }
-  catch (_) { // fallback for older browsers / http
-    const t = document.createElement("textarea"); t.value = CONFIG.payLink; document.body.appendChild(t);
-    t.select(); document.execCommand("copy"); t.remove();
-  }
-  toast("Copied!");
-});
 
 // FAQ accordion
 $("#faqList").innerHTML = FAQS.map(([q, a], i) => `
@@ -538,8 +541,12 @@ function landscape(k) {
 }
 
 // Hero spotlight card: the batch that is filling fastest
-const hot = [...TRIPS].sort((a, b) => b.filled / b.spots - a.filled / a.spots)[0];
-$("#heroCard").innerHTML = `<a href="#trips" class="block bg-white text-ink rounded-2xl overflow-hidden shadow-2xl"><div class="h-28">${landscape(hot.scene)}</div><div class="p-4"><p class="text-xs font-bold text-sun">${hot.spots - hot.filled} SEATS LEFT · AGE ${hot.age}</p><p class="font-display font-bold text-lg leading-tight mt-1">${hot.name}</p><p class="text-xs text-slate-600 mt-1">${hot.dates}</p></div></a>`;
+function renderHero() {
+  const hot = [...TRIPS].filter(t => t.price).sort((a, b) => b.filled / b.spots - a.filled / a.spots)[0];
+  if (!hot) { $("#heroCard").innerHTML = ""; return; }
+  $("#heroCard").innerHTML = `<a href="#trips" class="block bg-white text-ink rounded-2xl overflow-hidden shadow-2xl"><div class="h-28">${landscape(hot.scene)}</div><div class="p-4"><p class="text-xs font-bold text-sun">${hot.spots - hot.filled} SEATS LEFT · AGE ${hot.age}</p><p class="font-display font-bold text-lg leading-tight mt-1">${hot.name}</p><p class="text-xs text-slate-600 mt-1">From ${inr(hot.price)} · reserve for ₹${hot.advance || CONFIG.advanceFee}</p></div></a>`;
+}
+renderHero();
 
 // Scroll-reveal (cards re-render on filter, so this re-runs)
 function reveal() {
@@ -693,18 +700,13 @@ const db = {
     const l = store.get(LK() + "_b") || []; l.unshift({ ...b, status: "pending", created_at: new Date().toISOString() }); store.set(LK() + "_b", l);
   }
 };
-function saveRegistration(f, trip) {
-  if (!user) return;
-  db.addBooking({ trip_name: trip.name, trip_dates: trip.dates, trip_end: trip.end || null, amount: CONFIG.registrationFee, pay_ref: f.payRef })
-    .then(() => db.saveProfile({ name: f.name, phone: f.phone, dob: f.dob, gender: f.gender, ec_name: f.ecName, ec_phone: f.ecPhone }))
-    .catch(() => toast("Couldn't save your booking record. Please message us on WhatsApp."));
-}
 
 /* ================= PROFILE: trips, details, completion, eKYC ================= */
 const IN = "mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand", PHONE = /^[6-9]\d{9}$/;
 let PD = {}, PB = [];
-const BADGE = { pending: ["Payment under review", "bg-amber-100 text-amber-800"], confirmed: ["Confirmed", "bg-emerald-100 text-emerald-800"], completed: ["Completed", "bg-brand-soft text-brand-dark"], cancelled: ["Cancelled", "bg-slate-100 text-slate-600"] };
-const stOf = b => b.status === "confirmed" && b.trip_end && new Date(b.trip_end + "T23:59:59") < new Date() ? "completed" : b.status;
+const BADGE = { pending_advance: ["Advance pending", "bg-amber-100 text-amber-800"], advance_received: ["Advance received · balance due", "bg-sky-100 text-sky-800"], paid_wait: ["Fully paid · seat being arranged", "bg-amber-100 text-amber-800"], ticket: ["Paid · awaiting operator confirmation", "bg-amber-100 text-amber-800"], confirmed: ["Seat confirmed by operator", "bg-emerald-100 text-emerald-800"], completed: ["Completed", "bg-brand-soft text-brand-dark"], cancelled: ["Cancelled", "bg-slate-100 text-slate-600"], refund_requested: ["Refund requested", "bg-amber-100 text-amber-800"], refunded: ["Refunded", "bg-slate-100 text-slate-600"] };
+const stOf = b => b.status !== "fully_paid" ? b.status : b.seat_status === "operator_confirmed" ? (b.trip_end && new Date(b.trip_end + "T23:59:59") < new Date() ? "completed" : "confirmed") : b.seat_status === "ticket_purchased" ? "ticket" : "paid_wait";
+const live = b => !["cancelled", "refunded"].includes(b.status);
 const pmsg = (id, t, ok) => { const el = $("#" + id); el.textContent = t; el.className = "text-sm font-bold rounded-xl p-3 " + (ok ? "text-emerald-800 bg-emerald-50" : "text-red-700 bg-red-50"); };
 
 function openProfile(tab) {
@@ -719,10 +721,14 @@ function showTab(t) {
   $("#pBody").innerHTML = { trips: tTrips, details: tDetails, done: tDone, kyc: tKyc }[t]();
 }
 function tTrips() {
-  const live = PB.filter(b => b.status !== "cancelled"), done = live.filter(b => stOf(b) === "completed").length;
+  const live = PB.filter(b => !["cancelled", "refunded"].includes(b.status)), done = live.filter(b => stOf(b) === "completed").length;
   const tile = (n, l) => `<div class="rounded-2xl bg-paper p-4 text-center"><div class="font-display font-bold text-3xl text-brand">${n}</div><div class="text-xs font-medium text-slate-600 mt-1">${l}</div></div>`;
   return `<div class="grid grid-cols-3 gap-3">${tile(live.length, "Trips opted")}${tile(done, "Completed")}${tile(live.length - done, "Upcoming")}</div>` +
-    (PB.length ? `<ul class="mt-5 space-y-3">${PB.map(b => { const [l, c] = BADGE[stOf(b)] || BADGE.pending; return `<li class="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 p-4"><div><p class="font-bold">${escH(b.trip_name)}</p><p class="text-sm text-slate-600">${escH(b.trip_dates)}</p></div><span class="shrink-0 text-xs font-bold px-3 py-1.5 rounded-full ${c}">${l}</span></li>`; }).join("")}</ul>`
+    (PB.length ? `<ul class="mt-5 space-y-3">${PB.map(b => { const k = stOf(b), [l, c] = BADGE[k] || BADGE.pending_advance, tot = (b.price_per_person || 0) * b.passengers, bal = tot - b.paid_amount;
+        return `<li class="rounded-2xl border border-slate-200 p-4"><div class="flex items-start justify-between gap-3"><div><p class="font-bold">${escH(b.trip_name)}</p><p class="text-sm text-slate-600">${escH(b.trip_dates)} · ${b.passengers} passenger${b.passengers > 1 ? "s" : ""}</p><p class="text-xs text-slate-500">Ref ${escH(b.reference || "")}</p></div><span class="shrink-0 text-xs font-bold px-3 py-1.5 rounded-full ${c}">${l}</span></div>
+        <dl class="mt-3 grid grid-cols-3 gap-2 text-center text-xs"><div class="bg-paper rounded-xl p-2"><dt class="text-slate-500">Package</dt><dd class="font-bold">${inr(tot)}</dd></div><div class="bg-paper rounded-xl p-2"><dt class="text-slate-500">Paid</dt><dd class="font-bold">${inr(b.paid_amount)}</dd></div><div class="bg-paper rounded-xl p-2"><dt class="text-slate-500">Balance</dt><dd class="font-bold">${inr(["cancelled", "refunded"].includes(b.status) ? 0 : bal)}</dd></div></dl>
+        ${["advance_received", "pending_advance"].includes(b.status) ? `<p class="mt-2 text-xs text-slate-600">Pay by <b>${fmtD(b.payment_deadline)}</b></p>` : ""}
+        <div class="mt-3 flex flex-wrap gap-2">${b.status === "pending_advance" ? `<button data-pay="${b.id}" data-kind="advance" class="bg-sun text-white text-sm font-bold px-4 py-2 rounded-full">Pay ${inr(b.advance_per_person * b.passengers)} advance</button>` : ""}${b.status === "advance_received" ? `<button data-pay="${b.id}" data-kind="balance" class="bg-brand text-white text-sm font-bold px-4 py-2 rounded-full">Pay balance ${inr(bal)}</button>` : ""}${["advance_received", "fully_paid"].includes(b.status) ? `<button data-refund="${b.id}" class="text-sm font-bold text-slate-600 underline">Request refund</button>` : ""}</div></li>`; }).join("")}</ul>`
       : `<p class="mt-5 text-slate-600">No trips yet. <button data-pgo class="font-bold text-brand underline">Browse trips</button></p>`);
 }
 function tDetails() {
@@ -760,6 +766,29 @@ async function uploadKyc(file, kind) {
   await sb("/storage/v1/object/kyc/" + path, { method: "POST", headers: { "Content-Type": file.type, "x-upsert": "true" }, body: file });
   return path;
 }
+async function fn(path, body) {
+  const r = await fetch(CONFIG.supabaseUrl + "/functions/v1/payments" + path, { method: "POST", headers: { "Content-Type": "application/json", apikey: CONFIG.supabaseKey, Authorization: "Bearer " + user.at }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || "Payment service error.");
+  return d;
+}
+async function payBooking(bk, kind) {   // amount is decided by the server; the browser only opens Razorpay
+  const o = await fn("/create-order", { booking_id: bk.id, kind });
+  await new Promise((res, rej) => {
+    const rz = new Razorpay({ key: o.key_id, order_id: o.order_id, amount: o.amount * 100, currency: "INR", name: CONFIG.brand, description: (kind === "advance" ? "Advance " : "Balance ") + bk.reference, prefill: { name: user.name, email: user.email },
+      handler: async r => { try { await fn("/verify", r); res(); } catch (e) { rej(e); } },
+      modal: { ondismiss: () => rej(new Error("Payment not completed. You have not been charged. You can retry from My trips.")) } });
+    rz.on("payment.failed", r => toast("Payment failed: " + ((r.error && r.error.description) || "please try again")));
+    rz.open();
+  });
+}
+$("#profileModal").addEventListener("click", async e => {
+  const p = e.target.closest("[data-pay]"), rf = e.target.closest("[data-refund]");
+  try {
+    if (p) { p.disabled = true; await payBooking(PB.find(b => b.id == p.dataset.pay), p.dataset.kind); toast("Payment received"); }
+    if (rf && confirm("Request a refund for this booking? Our team will review it under the refund policy.")) { await sb("/rest/v1/rpc/request_refund", { method: "POST", body: JSON.stringify({ bid: +rf.dataset.refund }) }); toast("Refund requested"); }
+    if (p || rf) { PB = await db.bookings(); loadTrips(); showTab("trips"); }
+  } catch (err) { toast(err.message); if (p) p.disabled = false; }
+});
 $("#profileBtn").addEventListener("click", () => openProfile());
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#profileModal").classList.contains("hidden")) closeProfile(); });
 $("#profileModal").addEventListener("click", e => {
@@ -793,8 +822,24 @@ $("#profileModal").addEventListener("submit", async e => {
   }
 });
 
+// Real batches, prices and registered counts come from the database; nothing is invented here
+async function loadTrips() {
+  if (!useSb) { $("#policyText").textContent = "Shown here once online booking is connected."; return; }
+  try {
+    const hd = { apikey: CONFIG.supabaseKey, Authorization: "Bearer " + CONFIG.supabaseKey };
+    const [rows, st] = await Promise.all([fetch(CONFIG.supabaseUrl + "/rest/v1/public_batches?select=*&order=start_date", { headers: hd }).then(r => r.json()), fetch(CONFIG.supabaseUrl + "/rest/v1/settings?key=eq.refund_policy", { headers: hd }).then(r => r.json())]);
+    if (st[0]) $("#policyText").textContent = st[0].value;
+    TRIPS.length = 0;
+    rows.forEach((b, i) => { const days = Math.round((new Date(b.end_date) - new Date(b.start_date)) / 864e5) + 1;
+      TRIPS.push({ id: b.id, name: b.title, dates: fmtD(b.start_date) + " – " + fmtD(b.end_date), duration: days + "D/" + (days - 1) + "N", age: b.age_min + "–" + b.age_max, spots: b.max_size, min: b.min_size, filled: b.registered, women: b.women, men: b.men,
+        price: b.price, advance: b.advance, deadline: b.payment_deadline, bus: b.bus_category + " bus", img: b.photo_url || "", end: b.end_date, scene: ["beach", "village", "hills"][i % 3], tags: [], plan: [] }); });
+    AGE_BRACKETS.length = 0; [...new Set(TRIPS.map(t => t.age))].forEach(a => AGE_BRACKETS.push(a));
+    if (!AGE_BRACKETS.includes(activeAge)) activeAge = "All Ages";
+    renderFilters(); renderTrips(); renderHero(); reveal();
+  } catch (_) { toast("Couldn't load trips. Please refresh."); }
+}
 renderAuth();
-renderFilters(); renderTrips(); reveal();
+renderFilters(); renderTrips(); reveal(); loadTrips();
 </script>
 </body>
 </html>
