@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safar | Same-Age Verified Group Weekend Trips</title>
+<meta name="description" content="ID-verified, same-age group weekend trips with round-trip AC bus from Kolkata.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    fontFamily: { display: ['"Bricolage Grotesque"','sans-serif'], sans: ['"DM Sans"','sans-serif'] },
+    colors: { ink:'#1c2326', paper:'#f6f8f7', brand:{ DEFAULT:'#0f766e', dark:'#0b5a54', soft:'#d9f0ec' }, sun:'#f08a24' }
+  }}}
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { background:#f6f8f7; color:#1c2326; }
+  :focus-visible { outline: 3px solid #f08a24; outline-offset: 2px; }
+  .faq-body { display:grid; grid-template-rows:0fr; transition: grid-template-rows .25s ease; }
+  .faq-body.open { grid-template-rows:1fr; }
+  .faq-body > div { overflow:hidden; }
+  @media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto} .faq-body{transition:none} }
+</style>
+</head>
+<body class="font-sans antialiased pb-24 md:pb-0">
+
+<!-- ================= NAVBAR ================= -->
+<header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-slate-200">
+  <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#" class="font-display font-extrabold text-xl tracking-tight text-brand" data-brand>Safar</a>
+    <div class="flex items-center gap-5 text-sm font-medium">
+      <a href="#how" class="hidden sm:inline hover:text-brand">How It Works</a>
+      <a href="#safety" class="hidden sm:inline hover:text-brand">Safety &amp; Verification</a>
+      <button data-open-reg class="hidden sm:inline hover:text-brand">Registration Form</button>
+      <a href="#trips" class="bg-brand hover:bg-brand-dark text-white px-4 py-2.5 rounded-full font-bold">Explore Trips</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HERO (background image: change the src below) ================= -->
+<section class="relative isolate overflow-hidden text-white">
+  <div data-scene="dawn" class="absolute inset-0 -z-20"></div>
+  <img src="images/hero.jpg" alt="" onerror="this.remove()" class="absolute inset-0 -z-20 w-full h-full object-cover">
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/50 to-ink/30"></div>
+  <div class="max-w-6xl mx-auto px-4 pt-20 pb-24 md:pt-36 md:pb-40">
+    <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-7xl leading-[1.05] tracking-tight max-w-3xl">
+      Your friends cancelled again. Your trip doesn't have to.
+    </h1>
+    <p class="mt-5 text-lg md:text-xl text-white/90 max-w-xl">
+      Join a weekend trip with 14–16 solo travellers your own age. Everyone is ID-verified, the dates are fixed, and a round-trip AC bus leaves from <span data-city>[Origin City]</span>.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row gap-3">
+      <a href="#trips" class="bg-sun hover:bg-orange-600 text-white text-center font-bold px-7 py-4 rounded-full text-lg">View Upcoming Trips</a>
+      <a href="#how" class="text-center font-bold px-7 py-4 rounded-full border-2 border-white/50 hover:border-white backdrop-blur-sm">See how it works</a>
+    </div>
+    <ul class="mt-8 flex flex-wrap gap-2 text-sm font-medium">
+      <li class="bg-white/15 backdrop-blur px-4 py-2 rounded-full">&#10003; 100% ID Verified</li>
+      <li class="bg-white/15 backdrop-blur px-4 py-2 rounded-full">&#10003; Same Age Group</li>
+      <li class="bg-white/15 backdrop-blur px-4 py-2 rounded-full">&#10003; Round-Trip Bus Arranged</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how" class="bg-white border-y border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 py-14">
+    <h2 class="font-display font-bold text-3xl md:text-4xl">Four steps from "maybe" to on the bus</h2>
+    <ol class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <li class="rounded-2xl bg-paper p-5"><div class="font-display font-bold text-brand text-3xl">1</div><h3 class="font-bold mt-2">Pick a batch</h3><p class="text-sm text-slate-600 mt-1">Choose a destination, a fixed weekend and your age bracket.</p></li>
+      <li class="rounded-2xl bg-paper p-5"><div class="font-display font-bold text-brand text-3xl">2</div><h3 class="font-bold mt-2">Verify &amp; pay ₹99</h3><p class="text-sm text-slate-600 mt-1">Upload a Masked Aadhaar or College/Work ID and a live selfie, then pay ₹99 by UPI.</p></li>
+      <li class="rounded-2xl bg-paper p-5"><div class="font-display font-bold text-brand text-3xl">3</div><h3 class="font-bold mt-2">Join your WhatsApp cohort</h3><p class="text-sm text-slate-600 mt-1">After manual verification you're added to a private, age-locked group.</p></li>
+      <li class="rounded-2xl bg-paper p-5"><div class="font-display font-bold text-brand text-3xl">4</div><h3 class="font-bold mt-2">Confirm your seat &amp; go</h3><p class="text-sm text-slate-600 mt-1">At 14–16 people the bus seats lock and the group leaves together.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= TRIPS ================= -->
+<section id="trips" class="max-w-6xl mx-auto px-4 py-14">
+  <h2 class="font-display font-bold text-3xl md:text-4xl">Upcoming trips from <span data-city>[Origin City]</span></h2>
+  <p class="text-slate-600 mt-2">Pick your age bracket. You'll only ever travel with people in it.</p>
+
+  <!-- Age filter bar -->
+  <div id="filters" class="mt-6 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter by age bracket"></div>
+
+  <div id="tripGrid" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  <p id="emptyMsg" class="hidden mt-6 text-slate-600">No batches for this age group yet. Message us on WhatsApp and we'll plan one.</p>
+</section>
+
+<!-- ================= SAFETY ================= -->
+<section id="safety" class="bg-gradient-to-b from-ink to-[#10282a] text-white">
+  <div class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="font-display font-bold text-3xl md:text-4xl max-w-2xl">The no-creep guarantee</h2>
+    <p class="mt-3 text-slate-300 max-w-xl">Safety isn't a feature we added later. It's the reason the trips work.</p>
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="rounded-2xl bg-white/10 backdrop-blur p-5"><h3 class="font-bold">ID + live selfie, every traveller</h3><p class="text-sm text-slate-300 mt-2">Masked Aadhaar or College/Work ID is checked by a person against a live selfie. No ID, no seat.</p></div>
+      <div class="rounded-2xl bg-white/10 backdrop-blur p-5"><h3 class="font-bold">Strict age-locking</h3><p class="text-sm text-slate-300 mt-2">Each batch has one age bracket. Ages are checked against your ID, not what you type.</p></div>
+      <div class="rounded-2xl bg-white/10 backdrop-blur p-5"><h3 class="font-bold">Gender ratio shown upfront</h3><p class="text-sm text-slate-300 mt-2">See how many women and men have joined before you pay a rupee.</p></div>
+      <div class="rounded-2xl bg-white/10 backdrop-blur p-5"><h3 class="font-bold">Zero tolerance</h3><p class="text-sm text-slate-300 mt-2">Harassment means removal from the group and the trip, with no refund and a permanent ban.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA BAND (valley background) ================= -->
+<section class="relative isolate overflow-hidden text-white text-center">
+  <div data-scene="valley" class="absolute inset-0 -z-20"></div>
+  <img src="images/valley.jpg" alt="" onerror="this.remove()" class="absolute inset-0 -z-20 w-full h-full object-cover">
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-ink/40 to-ink/70"></div>
+  <div class="max-w-2xl mx-auto px-4 py-20">
+    <h2 class="font-display font-bold text-3xl md:text-5xl">The valley is waiting. Bring your own people.</h2>
+    <a href="#trips" class="mt-7 inline-block bg-sun hover:bg-orange-600 font-bold px-8 py-4 rounded-full text-lg">Find your batch</a>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" class="max-w-3xl mx-auto px-4 py-14">
+  <h2 class="font-display font-bold text-3xl md:text-4xl">How bus transport &amp; refunds work</h2>
+  <div id="faqList" class="mt-6 divide-y divide-slate-200 border-y border-slate-200"></div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-white border-t border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row gap-6 md:items-center md:justify-between text-sm">
+    <div>
+      <div class="font-display font-extrabold text-lg text-brand" data-brand>Safar</div>
+      <p class="text-slate-600 mt-1 max-w-sm">Verified same-age weekend trips from <span data-city>[Origin City]</span>.</p>
+    </div>
+    <div class="flex gap-5 font-medium">
+      <a id="igLink" href="https://instagram.com/yourhandle" target="_blank" rel="noopener" class="hover:text-brand">Instagram</a>
+      <a id="waLink" href="#" target="_blank" rel="noopener" class="hover:text-brand">WhatsApp support</a>
+    </div>
+  </div>
+  <p class="max-w-6xl mx-auto px-4 pb-8 text-xs text-slate-500">
+    Terms &amp; Privacy: ID documents and selfies are used only for verification and are deleted after the trip. Trip dates, prices and group sizes are estimates until the batch is confirmed. Replace this text with your full Terms and Privacy Policy.
+  </p>
+</footer>
+
+<!-- Sticky mobile CTA -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-paper/95 backdrop-blur border-t border-slate-200 p-3" style="padding-bottom:max(0.75rem, env(safe-area-inset-bottom))">
+  <a href="#trips" class="block text-center bg-sun text-white font-bold py-3.5 rounded-full text-lg">Pick your batch</a>
+</div>
+
+<!-- ================= REGISTRATION FORM (modal) ================= -->
+<div id="modal" class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="absolute inset-0 bg-ink/60" data-close></div>
+  <div class="absolute bottom-0 inset-x-0 md:inset-0 md:m-auto md:max-w-lg md:h-fit bg-white rounded-t-3xl md:rounded-3xl p-6 max-h-[92vh] overflow-y-auto">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h3 id="mTitle" class="font-display font-bold text-2xl">Registration Form</h3>
+        <p class="mt-1 text-sm text-slate-600">Takes about 2 minutes. We verify every traveller by hand.</p>
+      </div>
+      <button data-close class="text-2xl leading-none p-2 -m-2" aria-label="Close">&times;</button>
+    </div>
+
+    <form id="regForm" novalidate class="mt-5 space-y-5">
+      <!-- Step 1: payment -->
+      <div class="rounded-2xl bg-paper p-4">
+        <p class="font-bold">1. Pay the ₹99 registration fee</p>
+        <div class="mt-2 flex flex-col sm:flex-row gap-2">
+          <a id="payBtn" href="#" target="_blank" rel="noopener" class="flex-1 text-center bg-brand hover:bg-brand-dark text-white text-sm font-bold px-4 py-3 rounded-lg">Pay ₹99 now</a>
+          <button type="button" id="copyUpi" class="bg-ink text-white text-sm font-bold px-4 py-3 rounded-lg">Copy payment link</button>
+        </div>
+      </div>
+
+      <!-- Step 2: details -->
+      <fieldset class="space-y-3">
+        <legend class="font-bold mb-1">2. Your details</legend>
+        <label class="block text-sm font-medium">Batch
+          <select id="fTrip" name="trip" required class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"></select></label>
+        <label class="block text-sm font-medium">Full name (as on your ID)
+          <input name="name" required autocomplete="name" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"></label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block text-sm font-medium">Date of birth
+            <input type="date" name="dob" id="fDob" required class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"></label>
+          <label class="block text-sm font-medium">Gender
+            <select name="gender" required class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"><option value="">Select</option><option>Woman</option><option>Man</option><option>Other</option></select></label>
+        </div>
+        <label class="block text-sm font-medium">WhatsApp number
+          <input type="tel" name="phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required autocomplete="tel-national" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"></label>
+        <label class="block text-sm font-medium">ID you will upload
+          <select name="idType" required class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"><option value="">Select</option><option>Masked Aadhaar</option><option>College ID</option><option>Work ID</option></select></label>
+        <label class="block text-sm font-medium">Razorpay payment ID or reference
+          <input name="payRef" required placeholder="e.g. pay_XXXXXXXX" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"></label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block text-sm font-medium">Emergency contact name
+            <input name="ecName" required class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"></label>
+          <label class="block text-sm font-medium">Emergency contact number
+            <input type="tel" name="ecPhone" inputmode="numeric" maxlength="10" required class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-brand"></label>
+        </div>
+      </fieldset>
+
+      <!-- Consent -->
+      <div class="space-y-2 text-sm">
+        <label class="flex gap-3"><input type="checkbox" name="c1" required class="mt-1 w-5 h-5 accent-teal-700 shrink-0"><span>I confirm my details are true and my ID shows my real name and age.</span></label>
+        <label class="flex gap-3"><input type="checkbox" name="c2" required class="mt-1 w-5 h-5 accent-teal-700 shrink-0"><span>I accept the safety rules: one age bracket per batch, and removal without refund for any harassment.</span></label>
+      </div>
+
+      <p id="regErr" class="hidden text-sm font-bold text-red-700 bg-red-50 rounded-xl p-3" role="alert"></p>
+      <button type="submit" class="w-full bg-sun hover:bg-orange-600 text-white font-bold py-4 rounded-full text-lg">Submit registration</button>
+    </form>
+
+    <!-- Shown after submit -->
+    <div id="regDone" class="hidden mt-5 text-center">
+      <h4 class="font-display font-bold text-xl">One last step: send your ID and selfie</h4>
+      <p class="mt-2 text-sm text-slate-600">Tap below to message us your registration summary. Then attach your Masked Aadhaar / College or Work ID, a live selfie and your payment screenshot. We'll verify you and add you to your WhatsApp cohort.</p>
+      <a id="waSend" href="#" target="_blank" rel="noopener" class="mt-5 block bg-brand hover:bg-brand-dark text-white font-bold py-4 rounded-full text-lg">Send details on WhatsApp</a>
+      <a id="formBtn" href="#" target="_blank" rel="noopener" class="mt-3 block text-sm font-bold text-brand underline">Or upload documents on the Google Form</a>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-24 md:bottom-8 z-[60] bg-ink text-white text-sm font-bold px-5 py-3 rounded-full opacity-0 pointer-events-none transition-opacity" role="status">Copied!</div>
+
+<script>
+/* =====================================================================
+   EDIT THESE FIRST: your brand details
+   ===================================================================== */
+const CONFIG = {
+  brand: "Safar",
+  city: "Kolkata",                        // e.g. "Kolkata"
+  payLink: "https://razorpay.me/@krishnasingh8056",   // Razorpay payment link for the ₹99 fee
+  formLink: "https://forms.gle/qb1pM5FTA5mMmaa59",
+  whatsapp: "91XXXXXXXXXX",                     // digits only, with country code, e.g. 919876543210
+  instagram: "https://instagram.com/yourhandle",
+  formEndpoint: "",                             // optional: Formspree / Apps Script URL that receives the form as JSON
+  registrationFee: 99
+};
+
+/* =====================================================================
+   EDIT TRIPS HERE. One object per batch.
+   - img: put your AI image in an /images folder next to index.html (e.g. images/mandarmani.jpg)
+   - age: must match one of AGE_BRACKETS so the filter works
+   - spots: total seats, filled: people joined, women/men: must add up to 'filled'
+   - busFare: estimated, paid only after the batch is full
+   ===================================================================== */
+const AGE_BRACKETS = ["18–22", "23–27", "28–32"];
+const TRIPS = [
+  { name: "Kolkata to Mandarmani", dates: "Sat 13 – Sun 14 Dec", duration: "2D/1N", age: "18–22",
+    spots: 16, filled: 11, women: 5, men: 6, busFare: 1150,
+    img: "images/mandarmani.jpg" },
+  { name: "Kolkata to Shantiniketan", dates: "Sat 20 – Sun 21 Dec", duration: "2D/1N", age: "23–27",
+    spots: 14, filled: 8, women: 4, men: 4, busFare: 950,
+    img: "images/shantiniketan.jpg" },
+  { name: "Kolkata to Darjeeling", dates: "Fri 9 – Sun 11 Jan", duration: "3D/2N", age: "28–32",
+    spots: 16, filled: 6, women: 3, men: 3, busFare: 2400,
+    img: "images/darjeeling.jpg" }
+];
+
+/* =====================================================================
+   EDIT FAQ HERE
+   ===================================================================== */
+const FAQS = [
+  ["What happens if a batch doesn't fill up?", "If a batch hasn't reached its minimum size 7 days before departure, we move you to the next date for the same destination and age group or refund your ₹99 in full within 3 working days. Your choice."],
+  ["When do I pay for the bus?", "Only after the group is full. Once the minimum is reached we lock the seats and share the exact bus fare (the estimate on the card) with the WhatsApp group. Pay it by UPI within 48 hours to confirm your seat."],
+  ["How are stays handled?", "We book shared stays for the group (rooms split by gender) and share the final cost in the WhatsApp group before you pay. Food and activities are pay-as-you-go unless stated on the trip."],
+  ["What is the cancellation policy?", "The ₹99 fee is refundable only if we cancel the batch or fail verification. Once the bus fare is paid, cancelling 7+ days before departure refunds the fare minus ₹200. Within 7 days, we refund only if your seat is resold."]
+];
+
+/* ================= Code below: edit only if you know what you're changing ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const inr = n => "₹" + n.toLocaleString("en-IN");
+
+// Fill brand/city placeholders everywhere
+document.querySelectorAll("[data-brand]").forEach(e => e.textContent = CONFIG.brand);
+document.querySelectorAll("[data-city]").forEach(e => e.textContent = CONFIG.city);
+$("#igLink").href = CONFIG.instagram;
+$("#waLink").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Hi! I have a question about a trip.");
+$("#formBtn").href = CONFIG.formLink;
+$("#payBtn").href = CONFIG.payLink;
+
+// Age filter
+let activeAge = "All Ages";
+function renderFilters() {
+  $("#filters").innerHTML = ["All Ages", ...AGE_BRACKETS].map(a =>
+    `<button data-age="${a}" aria-pressed="${a === activeAge}" class="shrink-0 px-5 py-2.5 rounded-full font-bold text-sm border-2 ${a === activeAge ? "bg-ink text-white border-ink" : "border-slate-300 hover:border-ink"}">${a}</button>`
+  ).join("");
+}
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  activeAge = b.dataset.age; renderFilters(); renderTrips();
+});
+
+// Trip cards
+function renderTrips() {
+  const list = TRIPS.map((t, i) => ({ t, i })).filter(({ t }) => activeAge === "All Ages" || t.age === activeAge);
+  $("#emptyMsg").classList.toggle("hidden", list.length > 0);
+  $("#tripGrid").innerHTML = list.map(({ t, i }) => {
+    const pct = Math.round(t.filled / t.spots * 100), left = t.spots - t.filled;
+    return `
+    <article class="bg-white rounded-3xl overflow-hidden border border-slate-200 flex flex-col">
+      <div class="relative h-48 overflow-hidden">
+        <div class="absolute inset-0">${scene(["dawn","dusk","valley"][i % 3])}</div>
+        <img src="${t.img}" alt="${t.name}" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover">
+        <span class="absolute top-3 left-3 bg-white text-ink text-xs font-bold px-3 py-1.5 rounded-full">Age ${t.age} Only</span>
+      </div>
+      <div class="p-5 flex flex-col flex-1">
+        <h3 class="font-display font-bold text-xl">${t.name}</h3>
+        <p class="text-sm text-slate-600 mt-1">${t.dates} &bull; ${t.duration}</p>
+        <div class="mt-4">
+          <div class="flex justify-between text-sm font-medium"><span>${t.filled}/${t.spots} spots filled</span><span class="text-sun font-bold">${left} left</span></div>
+          <div class="mt-2 h-2.5 rounded-full bg-slate-200 overflow-hidden" role="progressbar" aria-valuenow="${t.filled}" aria-valuemin="0" aria-valuemax="${t.spots}"><div class="h-full bg-brand rounded-full" style="width:${pct}%"></div></div>
+          <div class="mt-2 flex gap-2 text-xs font-bold">
+            <span class="bg-pink-100 text-pink-800 px-2.5 py-1 rounded-full">${t.women} Women</span>
+            <span class="bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full">${t.men} Men</span>
+          </div>
+        </div>
+        <dl class="mt-4 text-sm space-y-1.5 border-t border-slate-100 pt-4">
+          <div class="flex justify-between"><dt>Registration fee (joins verified group)</dt><dd class="font-bold">${inr(CONFIG.registrationFee)}</dd></div>
+          <div class="flex justify-between"><dt>Est. round-trip AC bus <span class="text-slate-500">(paid only after group is full)</span></dt><dd class="font-bold whitespace-nowrap ml-3">${inr(t.busFare)}</dd></div>
+        </dl>
+        <button data-trip="${i}" class="mt-5 w-full bg-brand hover:bg-brand-dark text-white font-bold py-3.5 rounded-full">Reserve Spot (${inr(CONFIG.registrationFee)})</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+$("#tripGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-trip]"); if (b) openModal(TRIPS[b.dataset.trip]);
+});
+
+// Registration Form (modal)
+let lastFocus;
+const form = $("#regForm");
+function openModal(trip) {
+  lastFocus = document.activeElement;
+  $("#fTrip").innerHTML = '<option value="">Select a batch</option>' + TRIPS.map((t, i) =>
+    `<option value="${i}">${t.name} (${t.dates}), Age ${t.age}</option>`).join("");
+  $("#fTrip").value = trip ? TRIPS.indexOf(trip) : "";
+  form.classList.remove("hidden"); $("#regDone").classList.add("hidden"); $("#regErr").classList.add("hidden");
+  $("#modal").classList.remove("hidden"); document.body.style.overflow = "hidden";
+  $("#fTrip").focus();
+}
+function closeModal() {
+  $("#modal").classList.add("hidden"); document.body.style.overflow = "";
+  if (lastFocus) lastFocus.focus();
+}
+$("#modal").addEventListener("click", e => { if (e.target.closest("[data-close]")) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#modal").classList.contains("hidden")) closeModal(); });
+document.addEventListener("click", e => { if (e.target.closest("[data-open-reg]")) openModal(null); });
+
+// Age in full years from a YYYY-MM-DD string
+function ageFrom(dob) {
+  const d = new Date(dob), n = new Date();
+  let a = n.getFullYear() - d.getFullYear();
+  if (n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) a--;
+  return a;
+}
+function showErr(msg) { const el = $("#regErr"); el.textContent = msg; el.classList.remove("hidden"); el.scrollIntoView({ block: "center" }); }
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(form));
+  const bad = [...form.elements].find(el => el.required && !el.checkValidity());
+  if (bad) { bad.focus(); return showErr("Please fill in every field marked above."); }
+  if (!/^[6-9]\d{9}$/.test(f.phone)) return showErr("Enter a valid 10-digit Indian mobile number.");
+  if (!/^[6-9]\d{9}$/.test(f.ecPhone)) return showErr("Enter a valid 10-digit emergency contact number.");
+  if (f.ecPhone === f.phone) return showErr("Emergency contact must be a different number from yours.");
+
+  // Age-lock: DOB must fall inside the batch's bracket
+  const trip = TRIPS[f.trip], [lo, hi] = trip.age.split("–").map(Number), age = ageFrom(f.dob);
+  if (isNaN(age) || age < lo || age > hi)
+    return showErr(`This batch is for ages ${trip.age}. Based on your date of birth you're ${age}. Pick a batch in your bracket.`);
+
+  const summary = [
+    `Registration: ${CONFIG.brand}`, `Batch: ${trip.name} (${trip.dates})`, `Age bracket: ${trip.age}`,
+    `Name: ${f.name}`, `DOB: ${f.dob} (age ${age})`, `Gender: ${f.gender}`, `WhatsApp: +91${f.phone}`,
+    `ID type: ${f.idType}`, `Payment ref: ${f.payRef}`, `Emergency: ${f.ecName}, +91${f.ecPhone}`
+  ].join("\n");
+
+  // Optional: also POST to your own endpoint (Formspree, Google Apps Script, etc.)
+  if (CONFIG.formEndpoint) {
+    fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) }).catch(() => {});
+  }
+  $("#waSend").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(summary);
+  form.classList.add("hidden"); $("#regDone").classList.remove("hidden");
+  $("#mTitle").scrollIntoView({ block: "start" });
+});
+
+// Copy payment link + toast
+function toast(msg) {
+  const el = $("#toast"); el.textContent = msg; el.style.opacity = 1;
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.style.opacity = 0, 1800);
+}
+$("#copyUpi").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(CONFIG.payLink); }
+  catch (_) { // fallback for older browsers / http
+    const t = document.createElement("textarea"); t.value = CONFIG.payLink; document.body.appendChild(t);
+    t.select(); document.execCommand("copy"); t.remove();
+  }
+  toast("Copied!");
+});
+
+// FAQ accordion
+$("#faqList").innerHTML = FAQS.map(([q, a], i) => `
+  <div>
+    <button class="w-full flex justify-between items-center gap-4 py-5 text-left font-bold" aria-expanded="false" aria-controls="faq${i}">
+      <span>${q}</span><span class="text-2xl text-brand transition-transform" aria-hidden="true">+</span>
+    </button>
+    <div id="faq${i}" class="faq-body"><div><p class="pb-5 text-slate-600">${a}</p></div></div>
+  </div>`).join("");
+$("#faqList").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const body = b.nextElementSibling, open = !body.classList.contains("open");
+  body.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
+  b.lastElementChild.style.transform = open ? "rotate(45deg)" : "";
+});
+
+/* Illustrated landscape fallbacks. Shown until your AI images exist in the /images folder.
+   Colors: [sky top, sky bottom, sun, far range, mid range, near range, sun x] */
+const SCENES = {
+  dawn:   ["#fbd5a5","#f6a66a","#fff3d6","#8fa7b3","#4f7a86","#1f4f4a",900],
+  dusk:   ["#3b4a7a","#e58a5b","#ffd9a0","#5a5f8f","#37446b","#1c2a44",300],
+  valley: ["#a8d8e8","#e8f4ee","#ffffff","#7fb59a","#3f8a6e","#1f5c4a",850]
+};
+function scene(n) {
+  const c = SCENES[n];
+  return `<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" class="w-full h-full" aria-hidden="true">
+    <defs><linearGradient id="g${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>
+    <rect width="1200" height="600" fill="url(#g${n})"/>
+    <circle cx="${c[6]}" cy="170" r="70" fill="${c[2]}" opacity=".9"/>
+    <path d="M0 380 L160 230 L260 320 L420 160 L600 340 L760 210 L900 330 L1060 190 L1200 300 V600 H0Z" fill="${c[3]}"/>
+    <path d="M0 450 L200 310 L340 400 L520 280 L700 430 L880 300 L1040 410 L1200 340 V600 H0Z" fill="${c[4]}"/>
+    <path d="M0 520 L240 430 L420 500 L640 420 L860 510 L1040 440 L1200 500 V600 H0Z" fill="${c[5]}"/></svg>`;
+}
+document.querySelectorAll("[data-scene]").forEach(e => e.innerHTML = scene(e.dataset.scene));
+
+renderFilters(); renderTrips();
+</script>
+</body>
+</html>
