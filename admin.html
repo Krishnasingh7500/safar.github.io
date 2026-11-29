@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin</title><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-slate-50 text-slate-900">
+<main class="max-w-6xl mx-auto p-4">
+<form id="login" class="max-w-sm mx-auto mt-24 bg-white rounded-3xl p-6 shadow space-y-3">
+  <h1 class="font-bold text-2xl">Admin login</h1>
+  <input id="e" type="email" placeholder="Email" required class="w-full rounded-xl border px-4 py-3">
+  <input id="p" type="password" placeholder="Password" required class="w-full rounded-xl border px-4 py-3">
+  <p id="err" class="text-sm font-bold text-red-700"></p>
+  <button class="w-full bg-teal-700 text-white font-bold py-3 rounded-full">Log in</button>
+</form>
+<section id="app" class="hidden">
+  <div class="flex flex-wrap items-center gap-2 mb-4">
+    <h1 class="font-bold text-2xl mr-auto">Signed-up users</h1>
+    <input id="q" placeholder="Search name, email, phone" class="rounded-full border px-4 py-2 text-sm">
+    <button id="csvU" class="bg-white border rounded-full px-4 py-2 text-sm font-bold">Export users CSV</button>
+    <button id="csvB" class="bg-white border rounded-full px-4 py-2 text-sm font-bold">Export bookings CSV</button>
+  </div>
+  <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4"></div>
+  <div class="overflow-x-auto bg-white rounded-2xl shadow"><table class="w-full text-sm text-left">
+    <thead class="bg-slate-100 text-xs uppercase"><tr><th class="p-3">User</th><th class="p-3">Phone / DOB</th><th class="p-3">Joined</th><th class="p-3">eKYC</th><th class="p-3">Bookings</th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+</section>
+<div id="panel" class="hidden fixed inset-0 z-50 bg-black/60 grid place-items-center p-4"><div id="pnl" class="bg-white rounded-3xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto"></div></div>
+</main>
+<script>
+const C = { url: "", key: "" };   // same Supabase URL + anon key as index.html
+let T, P = [], B = [];
+const $ = s => document.querySelector(s), esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+async function api(path, opt = {}) {
+  const r = await fetch(C.url + path, { ...opt, headers: { "Content-Type": "application/json", apikey: C.key, Authorization: "Bearer " + T, ...(opt.headers || {}) } });
+  const d = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((d && (d.message || d.msg || d.error_description)) || "Request failed (log in again?)");
+  return d;
+}
+const rpc = (n, a) => api("/rest/v1/rpc/" + n, { method: "POST", body: JSON.stringify(a) });
+$("#login").onsubmit = async e => {
+  e.preventDefault(); $("#err").textContent = "";
+  try {
+    const d = await fetch(C.url + "/auth/v1/token?grant_type=password", { method: "POST", headers: { "Content-Type": "application/json", apikey: C.key }, body: JSON.stringify({ email: $("#e").value.trim(), password: $("#p").value }) }).then(r => r.json());
+    if (!d.access_token) throw new Error(d.msg || d.error_description || "Login failed");
+    T = d.access_token;
+    if (!(await rpc("is_admin", {}))) throw new Error("This account is not an admin.");
+    $("#login").classList.add("hidden"); $("#app").classList.remove("hidden"); load();
+  } catch (x) { $("#err").textContent = x.message; }
+};
+async function load() {
+  [P, B] = await Promise.all([api("/rest/v1/profiles?select=*&order=created_at.desc"), api("/rest/v1/bookings?select=*&order=created_at.desc")]);
+  draw();
+}
+const BC = { none: "bg-slate-100", submitted: "bg-amber-100 text-amber-800", verified: "bg-emerald-100 text-emerald-800", rejected: "bg-red-100 text-red-700" };
+function draw() {
+  const q = $("#q").value.toLowerCase(), n = (s, l) => `<div class="bg-white rounded-2xl p-4 shadow"><div class="text-2xl font-bold">${s}</div><div class="text-xs text-slate-600">${l}</div></div>`;
+  $("#stats").innerHTML = n(P.length, "Signed up") + n(P.filter(p => p.kyc_status === "submitted").length, "eKYC awaiting review") + n(P.filter(p => p.kyc_status === "verified").length, "eKYC verified") + n(B.filter(b => b.status === "pending").length, "Payments to confirm");
+  $("#rows").innerHTML = P.filter(p => [p.name, p.email, p.phone].join(" ").toLowerCase().includes(q)).map(p => {
+    const bs = B.filter(b => b.user_id === p.id);
+    return `<tr class="border-t align-top"><td class="p-3"><b>${esc(p.name || "—")}</b><br><span class="text-slate-600">${esc(p.email)}</span></td>
+      <td class="p-3">${esc(p.phone || "—")}<br><span class="text-slate-600">${esc(p.dob || "")} ${esc(p.gender || "")}</span></td>
+      <td class="p-3">${new Date(p.created_at).toLocaleDateString()}</td>
+      <td class="p-3"><span class="text-xs font-bold px-2 py-1 rounded-full ${BC[p.kyc_status]}">${p.kyc_status}</span>${p.aadhaar_path ? `<br><button data-r="${p.id}" class="mt-1 underline font-bold text-teal-700">Review</button>` : ""}</td>
+      <td class="p-3 space-y-2">${bs.length ? bs.map(b => `<div>${esc(b.trip_name)} · <b>${b.status}</b><br><span class="text-xs text-slate-600">ref ${esc(b.pay_ref)} · ₹${b.amount ?? ""}</span><br>
+        ${["confirmed", "cancelled"].filter(s => s !== b.status).map(s => `<button data-b="${b.id}" data-s="${s}" class="text-xs underline font-bold mr-2">${s === "confirmed" ? "Confirm" : "Cancel"}</button>`).join("")}</div>`).join("") : "—"}</td></tr>`;
+  }).join("");
+}
+$("#q").oninput = draw;
+$("#app").onclick = async e => {
+  const r = e.target.dataset.r, b = e.target.dataset.b;
+  try {
+    if (b) { await rpc("set_booking_status", { bid: +b, st: e.target.dataset.s }); await load(); }
+    if (r) review(r);
+  } catch (x) { alert(x.message); }
+};
+async function review(id) {
+  const p = P.find(x => x.id === id); $("#panel").classList.remove("hidden"); $("#pnl").textContent = "Loading…";
+  const sign = async f => f ? C.url + "/storage/v1" + (await api("/storage/v1/object/sign/kyc/" + f, { method: "POST", body: JSON.stringify({ expiresIn: 300 }) })).signedURL : null;
+  const show = (u, f) => !u ? "<p class='text-sm text-slate-500'>Not uploaded</p>" : /\.pdf$/i.test(f) ? `<a class="underline font-bold" target="_blank" rel="noopener" href="${u}">Open PDF</a>` : `<a target="_blank" rel="noopener" href="${u}"><img src="${u}" class="rounded-xl max-h-64 mx-auto"></a>`;
+  try {
+    const [a, s] = await Promise.all([sign(p.aadhaar_path), sign(p.selfie_path)]);
+    $("#pnl").innerHTML = `<h2 class="font-bold text-xl">${esc(p.name)}</h2><p class="text-sm text-slate-600">Check: Aadhaar is masked (first 8 digits hidden), the name matches, and the selfie matches the photo. Links expire in 5 minutes.</p>
+      <h3 class="mt-4 font-bold">Masked Aadhaar</h3>${show(a, p.aadhaar_path)}<h3 class="mt-4 font-bold">Selfie</h3>${show(s, p.selfie_path)}
+      <input id="note" placeholder="Reason (shown to user if rejected)" class="mt-4 w-full rounded-xl border px-4 py-3">
+      <div class="mt-3 flex gap-2"><button id="ok" class="flex-1 bg-emerald-600 text-white font-bold py-3 rounded-full">Verify</button><button id="no" class="flex-1 bg-red-600 text-white font-bold py-3 rounded-full">Reject</button><button id="cl" class="px-4 font-bold">Close</button></div>`;
+    const act = st => async () => { try { await rpc("review_kyc", { uid: id, st, note: $("#note").value || null }); $("#panel").classList.add("hidden"); load(); } catch (x) { alert(x.message); } };
+    $("#ok").onclick = act("verified"); $("#no").onclick = act("rejected"); $("#cl").onclick = () => $("#panel").classList.add("hidden");
+  } catch (x) { $("#pnl").textContent = x.message; }
+}
+function csv(name, head, rows) {
+  const cell = v => { v = String(v ?? ""); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const a = document.createElement("a"); a.download = name; a.href = URL.createObjectURL(new Blob([[head, ...rows].map(r => r.map(cell).join(",")).join("\n")], { type: "text/csv" })); a.click();
+}
+$("#csvU").onclick = () => csv("users.csv", ["Name", "Email", "Phone", "DOB", "Gender", "Emergency name", "Emergency phone", "eKYC", "Joined", "Trips opted", "Trips confirmed"],
+  P.map(p => { const bs = B.filter(b => b.user_id === p.id && b.status !== "cancelled"); return [p.name, p.email, p.phone, p.dob, p.gender, p.ec_name, p.ec_phone, p.kyc_status, p.created_at, bs.length, bs.filter(b => b.status === "confirmed").length]; }));
+$("#csvB").onclick = () => csv("bookings.csv", ["Name", "Email", "Trip", "Dates", "Amount", "Payment ref", "Status", "Booked at"],
+  B.map(b => { const p = P.find(x => x.id === b.user_id) || {}; return [p.name, p.email, b.trip_name, b.trip_dates, b.amount, b.pay_ref, b.status, b.created_at]; }));
+</script></body></html>
